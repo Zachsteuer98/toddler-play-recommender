@@ -3,6 +3,22 @@
 Suggests what to play next with a toddler, explains why, and learns from what actually happened.
 It runs locally and makes no network calls.
 
+```text
+$ toddler-play demo
+All data in this demo is synthetic.
+
+Cold start (no events: rules and exploration only)
+  1. Sandbox digging  (score 0.82)  [exploring]
+     why: suggested to learn more about what works; manageable for the parent right now;
+          fits the time available; matches the child's current energy; not tried yet
+  2. Bubble chase  (score 0.86)
+     why: matches the child's current energy; manageable for the parent right now;
+          fits the time available; not tried yet
+```
+
+Every suggestion carries its reasons, and exploration is labelled as exploration. Hard rules
+(weather, age, time, parent energy) run first and cannot be overridden by a model.
+
 ## The problem
 
 A list of games with ratings can't answer the useful question: *what is likely to go well right
@@ -62,6 +78,7 @@ toddler-play train --activities data/sample_activities.csv --events data/sample_
 toddler-play recommend \
   --activities data/sample_activities.csv --events data/sample_play_events.csv \
   --model artifacts/model.joblib \
+  --timestamp 2025-07-21T15:00 \
   --age-months 30 --weather rain --child-energy 4 --parent-energy 2 --minutes 30
 ```
 
@@ -89,6 +106,10 @@ for rec in recommender.recommend(context).recommendations:
     print(rec.name, rec.reasons)
 ```
 
+A runnable version that trains on the sample log first is in
+[examples/demo.py](examples/demo.py).
+
+
 ### Daily rhythm
 
 `--plan` fills three generic slots: an **outdoor anchor**, an **indoor game of the day** and a
@@ -111,21 +132,28 @@ network would mostly memorise it, and its suggestions would be harder to explain
 useful when many children share activities.
 
 The event counts only decide which model is *tried*. A model is used only if it beats two simple
-baselines on later events. That matters in practice. Averages over eight synthetic logs per row:
+baselines, the global average and the per-activity average, on both a later-events holdout and a
+rolling backtest. That matters in practice. Averages over eight synthetic logs per row
+(generator seeds 1-8; reproduce with `python scripts/benchmark_synthetic.py`):
 
-| Events | Model | Model MAE | Per-activity average MAE | Logs where model was promoted |
-| --- | --- | --- | --- | --- |
-| 120 | Decision tree | 0.171 | 0.157 | 0 of 8 |
-| 270 | Random forest | 0.141 | 0.146 | 2 of 8 |
-| 700 | Gradient boosting | 0.126 | 0.137 | 8 of 8 |
+| Events | Model | Model MAE | Global average MAE | Per-activity average MAE | Promoted |
+| --- | --- | --- | --- | --- | --- |
+| 120 | Decision tree | 0.171 | 0.186 | 0.157 | 0 of 8 |
+| 270 | Random forest | 0.141 | 0.181 | 0.146 | 2 of 8 |
+| 700 | Gradient boosting | 0.126 | 0.185 | 0.137 | 8 of 8 |
+
+Note the 270-event row: the forest beats both baselines on average holdout MAE, yet the gate
+promoted it in only 2 of 8 logs, because promotion must hold per log on the backtest too.
 
 On small logs, expect the rules and bandit to do the work. These numbers show that the pipeline
-behaves sensibly on invented data; they say nothing about real children.
+behaves sensibly on invented data; they say nothing about real children. Full table and caveats:
+[docs/model-card.md](docs/model-card.md).
 
 ## Privacy
 
 - Everything stays on your machine. The library has no network code or telemetry.
-- There are no fields for names, places or notes. Children are pseudonyms such as `child-1`.
+- There are no fields for people's names, places or notes. Children are pseudonyms such as
+  `child-1`; the software cannot detect a real name typed into an id field, so don't.
 - Spreadsheet import discards every column it doesn't recognise.
 - Git ignores everything in `data/` except the two synthetic samples, along with trained models.
 
@@ -140,6 +168,14 @@ uncertainty-aware explanations. See [docs/roadmap.md](docs/roadmap.md).
 
 This is a planning aid, not developmental, medical or safety advice. Age ranges and rules are
 simple defaults; an adult must judge whether an activity is safe and supervise it.
+
+## Verification
+
+```bash
+pytest            # 78 tests, including point-in-time leakage and privacy-scan checks
+ruff check . && ruff format --check . && mypy   # strict typing
+python scripts/benchmark_synthetic.py           # reproduces the results table above
+```
 
 ## Contributing
 

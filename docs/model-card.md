@@ -29,7 +29,8 @@ activity and its category. Activity and child ids are not inputs.
 
 ### Results on synthetic data
 
-Averages over generator seeds 1-8. MAE is on the 0-1 reward scale.
+Averages over generator seeds 1-8. MAE is on the 0-1 reward scale. Reproduce with
+`python scripts/benchmark_synthetic.py`.
 
 | Events | Model | Model | Global average | Per-activity average | Promoted |
 | --- | --- | --- | --- | --- | --- |
