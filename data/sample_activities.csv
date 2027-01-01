@@ -1,0 +1,25 @@
+activity_id,name,category,outdoor,energy,min_age_months,max_age_months,typical_minutes,setup_minutes,mess,parent_effort,close_supervision,slots
+park-climb,Playground climbing,gross_motor,True,5,18,60,40,10,2,3,True,outdoor_anchor
+puddle-walk,Puddle walk,nature,True,4,15,60,30,8,4,3,False,outdoor_anchor
+leaf-hunt,Leaf treasure hunt,nature,True,3,15,60,25,3,2,2,False,outdoor_anchor
+ball-kick,Ball kicking,gross_motor,True,5,15,60,20,2,1,3,False,outdoor_anchor
+bubble-chase,Bubble chase,gross_motor,True,4,12,60,15,2,2,2,False,outdoor_anchor
+sandbox-dig,Sandbox digging,sensory,True,3,18,60,35,5,4,2,False,outdoor_anchor
+chalk-path,Sidewalk chalk path,art,True,3,18,60,20,3,3,2,False,outdoor_anchor
+nature-listen,Listening walk,nature,True,2,12,60,20,2,1,1,False,outdoor_anchor
+block-tower,Block towers,fine_motor,False,2,12,60,20,1,1,1,False,indoor_game
+cushion-course,Cushion course,gross_motor,False,5,15,60,25,8,2,4,True,indoor_game
+water-pour,Water pouring tray,sensory,False,3,15,48,25,6,5,3,True,indoor_game
+sticker-scene,Sticker scenes,fine_motor,False,1,20,60,15,1,1,1,False,indoor_game
+shape-puzzle,Shape puzzles,puzzle,False,2,15,48,15,1,1,2,False,indoor_game
+play-kitchen,Pretend kitchen,pretend,False,3,18,60,30,3,2,2,False,indoor_game
+finger-paint,Finger painting,art,False,3,15,60,20,10,5,4,True,indoor_game
+dance-freeze,Freeze dance,music,False,5,18,60,15,1,1,3,False,indoor_game
+sock-match,Sock matching,puzzle,False,2,20,60,10,1,1,1,False,indoor_game
+puppet-show,Puppet show,pretend,False,2,15,60,15,3,1,3,False,indoor_game
+soft-shaker,Soft egg shakers,music,False,2,12,60,8,0,1,1,False,pre_bed_instrument|indoor_game
+xylophone,Gentle xylophone,music,False,2,15,60,10,1,1,1,False,pre_bed_instrument|indoor_game
+strum-along,Quiet strum-along,music,False,1,12,60,10,1,1,2,False,pre_bed_instrument
+rain-stick,Rain stick listening,music,False,1,12,60,6,0,1,1,False,pre_bed_instrument
+hand-drum,Slow hand drum,music,False,2,12,60,8,0,1,1,False,pre_bed_instrument
+chime-bells,Chime bells,music,False,1,12,60,8,1,1,1,False,pre_bed_instrument

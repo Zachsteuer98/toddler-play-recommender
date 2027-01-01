@@ -1,0 +1,34 @@
+# Private data: only the synthetic samples may be committed.
+/data/*
+!/data/sample_activities.csv
+!/data/sample_play_events.csv
+/private/
+/exports/
+*.xlsx
+*.xls
+.env
+.env.*
+
+# Trained models can encode private history.
+/artifacts/
+*.joblib
+*.pkl
+*.card.json
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
